@@ -1,0 +1,23 @@
+# Event Planner Web Application
+
+## Description
+This project is a web application built with Django that helps users plan and manage events easily.
+Users can create events, view event details, and organize their events in one place.
+
+## Features
+- Create new events
+- View all events
+- View event details
+- Update and delete events
+
+## Technologies
+- Python
+- Django
+- HTML
+- CSS
+
+## How to Run
+1. Clone the repository
+2. Create and activate a virtual environment
+3. Install project dependencies
+4. Run the Django development server
