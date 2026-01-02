@@ -1,0 +1,150 @@
+<!-- templates/events/event_detail.html -->
+{% extends 'base.html' %}
+
+{% block title %}{{ event.title }} - Event Planner{% endblock %}
+
+{% block content %}
+<style>
+    .event-detail {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .event-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+    
+    .event-header h1 {
+        font-size: 2em;
+        margin-bottom: 10px;
+    }
+    
+    .event-status {
+        display: inline-block;
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    
+    .status-ongoing {
+        background: #ff4444;
+        color: white;
+    }
+    
+    .status-upcoming {
+        background: #00C851;
+        color: white;
+    }
+    
+    .status-past {
+        background: #999;
+        color: white;
+    }
+    
+    .event-info {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .info-row {
+        display: flex;
+        padding: 15px 0;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .info-row:last-child {
+        border-bottom: none;
+    }
+    
+    .info-label {
+        font-weight: bold;
+        color: #667eea;
+        width: 150px;
+        flex-shrink: 0;
+    }
+    
+    .info-value {
+        color: #333;
+        flex-grow: 1;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="event-detail">
+    <a href="{% url 'event_list' %}" class="btn btn-secondary">← Back to Events</a>
+    
+    <div class="event-header">
+        {% if event.is_ongoing %}
+        <span class="event-status status-ongoing">🔴 ONGOING</span>
+        {% elif event.is_upcoming %}
+        <span class="event-status status-upcoming">📅 UPCOMING</span>
+        {% else %}
+        <span class="event-status status-past">✅ PAST</span>
+        {% endif %}
+        
+        <h1>{{ event.title }}</h1>
+        <p>{{ event.get_category_display }}</p>
+    </div>
+    
+    <div class="event-info">
+        <div class="info-row">
+            <div class="info-label">📝 Description</div>
+            <div class="info-value">{{ event.description }}</div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-label">📍 Location</div>
+            <div class="info-value">{{ event.location }}</div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-label">📅 Start Date</div>
+            <div class="info-value">{{ event.start_date|date:"l, F d, Y - H:i" }}</div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-label">🏁 End Date</div>
+            <div class="info-value">{{ event.end_date|date:"l, F d, Y - H:i" }}</div>
+        </div>
+        
+        {% if event.max_attendees %}
+        <div class="info-row">
+            <div class="info-label">👥 Max Attendees</div>
+            <div class="info-value">{{ event.max_attendees }}</div>
+        </div>
+        {% endif %}
+        
+        <div class="info-row">
+            <div class="info-label">🏷️ Category</div>
+            <div class="info-value">{{ event.get_category_display }}</div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-label">📝 Created</div>
+            <div class="info-value">{{ event.created_at|date:"F d, Y - H:i" }}</div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-label">🔄 Last Updated</div>
+            <div class="info-value">{{ event.updated_at|date:"F d, Y - H:i" }}</div>
+        </div>
+    </div>
+    
+    <div class="action-buttons">
+        <a href="{% url 'event_update' event.pk %}" class="btn btn-primary">Edit Event</a>
+        <a href="{% url 'event_delete' event.pk %}" class="btn btn-danger">Delete Event</a>
+    </div>
+</div>
+{% endblock %}
